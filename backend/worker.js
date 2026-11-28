@@ -31,7 +31,8 @@ export default {
 
       const messages = payload.messages.slice(-20).map((item) => {
         const role = item.role === "model" ? "model" : "user";
-        const text = typeof item.text === "string" ? item.text.slice(0, 8000) : "";
+        const rawText = typeof item.text === "string" ? item.text : item.parts?.map((part) => typeof part.text === "string" ? part.text : "").join("\n");
+        const text = typeof rawText === "string" ? rawText.slice(0, 8000) : "";
         return { role, parts: [{ text }] };
       }).filter((item) => item.parts[0].text.trim());
 
