@@ -14,7 +14,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        buildConfigField("String", "AI_BASE_URL", "\"https://YOUR-WORKER.workers.dev\"")
+        buildConfigField("String", "AI_BASE_URL", "\"https://zjr-jarvis.networkendoria.workers.dev\"")
     }
 
     buildFeatures {
